@@ -3,12 +3,8 @@ import { useCreateNotificationMutation } from "../../redux/api/notificationApi";
 import Swal from "sweetalert2";
 
 function MessageModal({ setMessageModal, job }) {
-  // console.log(job, "job");
-
   const [createNotification] = useCreateNotificationMutation();
   const [message, setMessage] = useState("");
-
-  // console.log(message,'message')
   const sendNotification = async () => {
     console.log(message, "message");
     const bodyData = {
@@ -19,8 +15,7 @@ function MessageModal({ setMessageModal, job }) {
         userId: job?.userId?._id,
       },
     };
-
-    console.log(bodyData, "bodyData");
+    // console.log(bodyData, "bodyData");
     const result = await createNotification(bodyData).unwrap();
     if (result?.success) {
       Swal.fire({
